@@ -1,8 +1,7 @@
-import { Menu, MenuButton, MenuItem, MenuItems, MenuSeparator } from "@headlessui/react";
+import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { FaHeading, FaPaintBrush } from "react-icons/fa";
 import { FaEllipsis, FaPencil, FaTextSlash } from "react-icons/fa6";
 import { TailWindColorThemeClasses as tw } from "@/constants/ColorTheme";
-import { ThemedButton } from "@/components/Themed";
 import { NumberInputIncremeneter } from "@/components/common/NumberInputIncrementer";
 import { IOrder } from "@/interfaces/db/ISongDb";
 
@@ -20,7 +19,7 @@ export default function EditSectionDropDownMenu({
   onEditTextClick,
   onHighlightSectionClick,
   onRepeatInputChange,
-  onHideTitleClick
+  onHideTitleClick,
 }: IEditSectionDropDownMenuProps) {
   return (
     <Menu>
@@ -54,7 +53,11 @@ export default function EditSectionDropDownMenu({
             onClick={onHideTitleClick}
             className={`mb-2 flex gap-2 rounded-md p-2 ${tw.BTN_NONE}`}
           >
-            {order.hideTitle ? <FaHeading className="mt-1"/> : <FaTextSlash className="mt-1" />}{" "}
+            {order.hideTitle ? (
+              <FaHeading className="mt-1" />
+            ) : (
+              <FaTextSlash className="mt-1" />
+            )}{" "}
             {order.hideTitle ? "Show Title" : "Hide Title"}
           </button>
         </MenuItem>
